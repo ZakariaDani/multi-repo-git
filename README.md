@@ -73,7 +73,7 @@ code --install-extension multi-repo-git-0.8.1.vsix
 
 Then run **Developer: Reload Window** in VS Code.
 
-To remove it: `code --uninstall-extension zakariadani.multi-repo-git`.
+To remove it: `code --uninstall-extension ZakariaDani20.multi-repo-git`.
 
 ## Getting started
 

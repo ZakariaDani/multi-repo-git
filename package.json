@@ -3,7 +3,7 @@
   "displayName": "Multi-Repo Git",
   "description": "Checkout, update, push and merge across every repository in the workspace",
   "version": "0.8.1",
-  "publisher": "zakariadani",
+  "publisher": "ZakariaDani20",
   "private": true,
   "engines": {
     "vscode": "^1.90.0"
