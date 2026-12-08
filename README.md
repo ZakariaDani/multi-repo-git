@@ -48,7 +48,22 @@ The extension has been used on Windows. It should work on macOS and Linux, but h
 
 ## Installation
 
-The extension is not on the Marketplace. Build it from source (needs [Node.js](https://nodejs.org) 20 or later):
+The extension is not on the Marketplace.
+
+### Download a release
+
+1. Download the `.vsix` file from the [latest release](https://github.com/ZakariaDani/multi-repo-git/releases/latest).
+2. In VS Code, run **Extensions: Install from VSIX...** and pick the file, or from a terminal:
+
+   ```bash
+   code --install-extension multi-repo-git-0.8.0.vsix
+   ```
+
+3. Run **Developer: Reload Window**.
+
+### Build from source
+
+Needs [Node.js](https://nodejs.org) 20 or later:
 
 ```bash
 git clone https://github.com/ZakariaDani/multi-repo-git.git
