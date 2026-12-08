@@ -49,8 +49,6 @@ used on Windows so far.
 
 ## Installation
 
-The extension is not on the Marketplace.
-
 ### Download a release
 
 1. Download the `.vsix` file from the [latest release](https://github.com/ZakariaDani/multi-repo-git/releases/latest).
