@@ -57,7 +57,7 @@ The extension is not on the Marketplace.
 2. In VS Code, run **Extensions: Install from VSIX...** and pick the file, or from a terminal:
 
    ```bash
-   code --install-extension multi-repo-git-0.8.0.vsix
+   code --install-extension multi-repo-git-0.8.1.vsix
    ```
 
 3. Run **Developer: Reload Window**.
@@ -70,7 +70,7 @@ Needs [Node.js](https://nodejs.org) 20 or later:
 git clone https://github.com/ZakariaDani/multi-repo-git.git
 cd multi-repo-git
 npx --yes @vscode/vsce package
-code --install-extension multi-repo-git-0.8.0.vsix
+code --install-extension multi-repo-git-0.8.1.vsix
 ```
 
 Then run **Developer: Reload Window** in VS Code.
