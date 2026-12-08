@@ -78,6 +78,22 @@ test('checkout creates a tracking branch from the remote and skips unknown branc
   assert.equal(readHeadBranch(repo.path), 'feature-1');
 });
 
+test('checkout finds a branch on another remote, and refuses to guess between several', async () => {
+  ['fork.git', 'mirror.git'].forEach((name) => git(sandbox, 'init', '--bare', name));
+  git(colleague, 'push', path.join(sandbox, 'fork.git'), `${BASE}:only-on-fork`, `${BASE}:on-both`);
+  git(colleague, 'push', path.join(sandbox, 'mirror.git'), `${BASE}:on-both`);
+  git(repo.path, 'remote', 'add', 'fork', path.join(sandbox, 'fork.git'));
+  git(repo.path, 'remote', 'add', 'mirror', path.join(sandbox, 'mirror.git'));
+  await operations.fetch(repo);
+
+  const ambiguous = await operations.checkout(repo, 'on-both');
+  assert.equal(ambiguous.status, 'skipped');
+  assert.match(ambiguous.detail, /fork.*mirror/);
+
+  assert.equal((await operations.checkout(repo, 'only-on-fork')).status, 'done');
+  assert.equal(upstreamOf(repo.path, 'only-on-fork'), 'fork/refs/heads/only-on-fork');
+});
+
 test('checkout keeps local changes that would be overwritten', async () => {
   git(repo.path, 'switch', '-c', 'other');
   commit(repo.path, 'file.txt', 'other\n');

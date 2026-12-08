@@ -122,6 +122,8 @@ Results appear in the **Multi-Repo Git** output panel, one line per repository, 
 ### Checkout
 
 Switches every repository that has the branch, creating a local tracking branch from the remote when needed.
+If only a second remote has it (a fork, for example),
+that one is used; if several do and the main one does not, the repository is skipped rather than guessed.
 Repositories without it are left alone. Uncommitted changes come with you; if git would have to overwrite them,
 it refuses and the repository is reported as failed.
 
