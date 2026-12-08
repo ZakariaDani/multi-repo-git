@@ -1,0 +1,279 @@
+{
+  "name": "multi-repo-git",
+  "displayName": "Multi-Repo Git",
+  "description": "Checkout, update, push and merge across every repository in the workspace",
+  "version": "0.8.0",
+  "publisher": "zakariadani",
+  "private": true,
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "SCM Providers"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "extensionKind": [
+    "workspace"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "Runs git inside the workspace folders."
+    }
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "multiRepoGit",
+          "title": "Multi-Repo Git",
+          "icon": "media/activity.svg"
+        }
+      ]
+    },
+    "views": {
+      "multiRepoGit": [
+        {
+          "id": "multiRepoGit.repositories",
+          "name": "Repositories"
+        },
+        {
+          "id": "multiRepoGit.branches",
+          "name": "Branches"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "multiRepoGit.repositories",
+        "contents": "No git repositories found in this workspace."
+      }
+    ],
+    "commands": [
+      {
+        "command": "multiRepoGit.menu",
+        "title": "Branches",
+        "category": "Multi-Repo Git"
+      },
+      {
+        "command": "multiRepoGit.updateAll",
+        "title": "Update All",
+        "category": "Multi-Repo Git",
+        "icon": "$(sync)"
+      },
+      {
+        "command": "multiRepoGit.fetchAll",
+        "title": "Fetch All",
+        "category": "Multi-Repo Git",
+        "icon": "$(cloud-download)"
+      },
+      {
+        "command": "multiRepoGit.newBranch",
+        "title": "New Branch",
+        "category": "Multi-Repo Git",
+        "icon": "$(add)"
+      },
+      {
+        "command": "multiRepoGit.push",
+        "title": "Push",
+        "category": "Multi-Repo Git",
+        "icon": "$(repo-push)"
+      },
+      {
+        "command": "multiRepoGit.merge",
+        "title": "Merge",
+        "category": "Multi-Repo Git",
+        "icon": "$(git-merge)"
+      },
+      {
+        "command": "multiRepoGit.refresh",
+        "title": "Rescan Repositories",
+        "category": "Multi-Repo Git",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "multiRepoGit.openEntry",
+        "title": "Open",
+        "category": "Multi-Repo Git"
+      },
+      {
+        "command": "multiRepoGit.repoUpdate",
+        "title": "Update",
+        "category": "Multi-Repo Git",
+        "icon": "$(sync)"
+      },
+      {
+        "command": "multiRepoGit.repoPush",
+        "title": "Push",
+        "category": "Multi-Repo Git",
+        "icon": "$(repo-push)"
+      },
+      {
+        "command": "multiRepoGit.branchCheckout",
+        "title": "Checkout",
+        "category": "Multi-Repo Git",
+        "icon": "$(check)"
+      },
+      {
+        "command": "multiRepoGit.branchMerge",
+        "title": "Merge into Current Branch",
+        "category": "Multi-Repo Git",
+        "icon": "$(git-merge)"
+      },
+      {
+        "command": "multiRepoGit.branchUpdate",
+        "title": "Update",
+        "category": "Multi-Repo Git",
+        "icon": "$(sync)"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "multiRepoGit.openEntry",
+          "when": "false"
+        },
+        {
+          "command": "multiRepoGit.repoUpdate",
+          "when": "false"
+        },
+        {
+          "command": "multiRepoGit.repoPush",
+          "when": "false"
+        },
+        {
+          "command": "multiRepoGit.branchCheckout",
+          "when": "false"
+        },
+        {
+          "command": "multiRepoGit.branchMerge",
+          "when": "false"
+        },
+        {
+          "command": "multiRepoGit.branchUpdate",
+          "when": "false"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "multiRepoGit.updateAll",
+          "when": "view == multiRepoGit.repositories",
+          "group": "navigation@1"
+        },
+        {
+          "command": "multiRepoGit.fetchAll",
+          "when": "view == multiRepoGit.repositories",
+          "group": "navigation@2"
+        },
+        {
+          "command": "multiRepoGit.newBranch",
+          "when": "view == multiRepoGit.repositories",
+          "group": "navigation@3"
+        },
+        {
+          "command": "multiRepoGit.push",
+          "when": "view == multiRepoGit.repositories",
+          "group": "navigation@4"
+        },
+        {
+          "command": "multiRepoGit.merge",
+          "when": "view == multiRepoGit.repositories",
+          "group": "navigation@5"
+        },
+        {
+          "command": "multiRepoGit.refresh",
+          "when": "view == multiRepoGit.repositories",
+          "group": "navigation@6"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "multiRepoGit.repoUpdate",
+          "when": "view == multiRepoGit.repositories && viewItem == repository",
+          "group": "inline@1"
+        },
+        {
+          "command": "multiRepoGit.repoPush",
+          "when": "view == multiRepoGit.repositories && viewItem == repository",
+          "group": "inline@2"
+        },
+        {
+          "command": "multiRepoGit.branchCheckout",
+          "when": "view == multiRepoGit.branches && viewItem =~ /Branch$/",
+          "group": "inline@2"
+        },
+        {
+          "command": "multiRepoGit.branchMerge",
+          "when": "view == multiRepoGit.branches && viewItem =~ /Branch$/",
+          "group": "inline@3"
+        },
+        {
+          "command": "multiRepoGit.branchUpdate",
+          "when": "view == multiRepoGit.branches && viewItem =~ /Branch$/",
+          "group": "inline@1"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Multi-Repo Git",
+      "properties": {
+        "multiRepoGit.baseBranch": {
+          "type": "string",
+          "default": "",
+          "description": "Branch that new branches are cut from. Leave empty to use each repository's default branch."
+        },
+        "multiRepoGit.scanDepth": {
+          "type": "number",
+          "default": 2,
+          "minimum": 0,
+          "maximum": 5,
+          "description": "How many folder levels below each workspace folder are searched for repositories."
+        },
+        "multiRepoGit.excludeFolders": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "node_modules",
+            "target",
+            "build",
+            "dist"
+          ],
+          "description": "Folder names that are never searched."
+        },
+        "multiRepoGit.pullRequestHosts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "markdownDescription": "For self-hosted servers: maps a host name to `github`, `gitlab`, `gitea`, `bitbucket-server`, `bitbucket-cloud` or `azure`, or to an address template using `{host}`, `{path}`, `{owner}`, `{repo}`, `{source}` and `{target}`."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test test/operations.test.js"
+  },
+  "icon": "media/icon.png",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ZakariaDani/multi-repo-git.git"
+  },
+  "homepage": "https://github.com/ZakariaDani/multi-repo-git#readme",
+  "bugs": {
+    "url": "https://github.com/ZakariaDani/multi-repo-git/issues"
+  },
+  "keywords": [
+    "git",
+    "multi-repo",
+    "branches",
+    "polyrepo",
+    "pull request"
+  ]
+}
