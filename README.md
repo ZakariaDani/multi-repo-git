@@ -44,7 +44,8 @@ JetBrains IDEs.
 | VS Code | 1.90 or later |
 | Git | 2.38 or later, available on your `PATH` or set in `git.path` |
 
-The extension has been used on Windows. It should work on macOS and Linux, but has not been tested there.
+The automated tests of the git operations run on Linux, macOS and Windows. The VS Code interface has only been
+used on Windows so far.
 
 ## Installation
 
