@@ -1,3 +1,4 @@
 test/**
 *.vsix
 .gitignore
+.github/**
