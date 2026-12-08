@@ -2,7 +2,7 @@
   "name": "multi-repo-git",
   "displayName": "Multi-Repo Git",
   "description": "Checkout, update, push and merge across every repository in the workspace",
-  "version": "0.8.1",
+  "version": "0.8.2",
   "publisher": "ZakariaDani20",
   "private": true,
   "engines": {

@@ -49,13 +49,23 @@ used on Windows so far.
 
 ## Installation
 
+### From the Marketplace
+
+Search for **Multi-Repo Git** in the Extensions view of VS Code, or open its
+[Marketplace page](https://marketplace.visualstudio.com/items?itemName=ZakariaDani20.multi-repo-git).
+From a terminal:
+
+```bash
+code --install-extension ZakariaDani20.multi-repo-git
+```
+
 ### Download a release
 
 1. Download the `.vsix` file from the [latest release](https://github.com/ZakariaDani/multi-repo-git/releases/latest).
 2. In VS Code, run **Extensions: Install from VSIX...** and pick the file, or from a terminal:
 
    ```bash
-   code --install-extension multi-repo-git-0.8.1.vsix
+   code --install-extension multi-repo-git-0.8.2.vsix
    ```
 
 3. Run **Developer: Reload Window**.
@@ -68,7 +78,7 @@ Needs [Node.js](https://nodejs.org) 20 or later:
 git clone https://github.com/ZakariaDani/multi-repo-git.git
 cd multi-repo-git
 npx --yes @vscode/vsce package
-code --install-extension multi-repo-git-0.8.1.vsix
+code --install-extension multi-repo-git-0.8.2.vsix
 ```
 
 Then run **Developer: Reload Window** in VS Code.
